@@ -3,69 +3,58 @@ import java.util.Map;
 
 public class OOPSBanneraap {
 
-    // Static inner class to store character and pattern
-    static class CharacterPatternMap {
+    // Function to render banner word
+    public static void renderBanner(String word, Map<Character, String[]> patterns) {
 
-        private char character;
-        private String[] pattern;
+        int height = patterns.get('O').length;
 
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
-
-    public static void main(String[] args) {
-
-        // Map to store character patterns
-        Map<Character, CharacterPatternMap> patternMap = new HashMap<>();
-
-        patternMap.put('O', new CharacterPatternMap('O', new String[]{
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        }));
-
-        patternMap.put('P', new CharacterPatternMap('P', new String[]{
-                " ***** ",
-                "*     *",
-                " ***** ",
-                "*      ",
-                "*      "
-        }));
-
-        patternMap.put('S', new CharacterPatternMap('S', new String[]{
-                " ***** ",
-                "*      ",
-                " ***** ",
-                "      *",
-                " ***** "
-        }));
-
-        String word = "OOPS";
-
-        int height = patternMap.get('O').getPattern().length;
-
-        // Print banner
         for (int i = 0; i < height; i++) {
 
             StringBuilder line = new StringBuilder();
 
             for (char c : word.toCharArray()) {
-                line.append(patternMap.get(c).getPattern()[i]).append("  ");
+
+                String[] pattern = patterns.get(c);
+
+                if (pattern != null) {
+                    line.append(pattern[i]).append("  ");
+                }
             }
 
-            System.out.println(line);
+            System.out.println(line.toString());
         }
+    }
+
+    public static void main(String[] args) {
+
+        // HashMap storing character patterns
+        Map<Character, String[]> patterns = new HashMap<>();
+
+        patterns.put('O', new String[]{
+                " ***** ",
+                "*     *",
+                "*     *",
+                "*     *",
+                " ***** "
+        });
+
+        patterns.put('P', new String[]{
+                " ***** ",
+                "*     *",
+                " ***** ",
+                "*      ",
+                "*      "
+        });
+
+        patterns.put('S', new String[]{
+                " ***** ",
+                "*      ",
+                " ***** ",
+                "      *",
+                " ***** "
+        });
+
+        // Render banner
+        renderBanner("OOPS", patterns);
     }
 }
